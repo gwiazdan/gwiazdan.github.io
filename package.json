@@ -13,6 +13,7 @@
     "preview": "astro preview",
     "astro": "astro",
     "typecheck": "astro check",
+    "import:goodreads": "bun scripts/import-goodreads-csv.ts",
     "lint": "bun run lint:code && bun run lint:md",
     "lint:code": "biome check .",
     "lint:md": "rumdl check .",

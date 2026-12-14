@@ -48,7 +48,15 @@ const [goodreadsData, letterboxdData] = await Promise.all([
 
     <section id="reading" class="section-block" aria-labelledby="reading-heading">
       <div class="section-head">
-        <h2 id="reading-heading">Goodreads — Reading Log</h2>
+        <div class="section-title-group">
+          <h2 id="reading-heading">Goodreads — Reading Log</h2>
+          {goodreadsData.shelfCounts && (
+            <p class="shelf-summary mono tabular-nums">
+              {goodreadsData.shelfCounts.currentlyReading} reading ·{' '}
+              {goodreadsData.shelfCounts.read} read · {goodreadsData.shelfCounts.toRead} to-read
+            </p>
+          )}
+        </div>
         <a
           href={SITE.links.goodreads}
           target="_blank"
@@ -176,10 +184,22 @@ const [goodreadsData, letterboxdData] = await Promise.all([
   margin-bottom: 16px;
 }
 
+.section-title-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 12px;
+}
+
 .section-head h2 {
   font-size: var(--text-md);
   font-weight: 600;
   letter-spacing: -0.015em;
+}
+
+.shelf-summary {
+  font-size: var(--text-xs);
+  color: var(--ink-muted);
 }
 
 .section-link {

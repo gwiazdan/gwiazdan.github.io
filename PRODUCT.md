@@ -45,8 +45,10 @@ status, and an explicit INTP-T reference linked to 16Personalities.
   reviewers.
 - Hybrid content maintenance: build-time syncing (scheduled GitHub Actions + Astro build fetch) for
   GitHub repositories, `gwiazdan/math-workspace` GitHub Releases, Letterboxd RSS
-  (`https://letterboxd.com/gwiazdan/rss/`), and optional `GOODREADS_RSS_URL` secret, paired with
-  repo-managed Markdown (`src/content/now/`, `src/content/math/`) and `src/data/reading.json`.
+  (`https://letterboxd.com/gwiazdan/rss/`), and public Goodreads `currently-reading` profile data
+  (since Goodreads retired RSS feeds in October 2026), paired with repo-managed Markdown
+  (`src/content/now/`, `src/content/math/`) and `src/data/reading.json` (updatable via
+  `bun run import:goodreads <export.csv>`).
 
 ## Capabilities and Constraints
 
@@ -85,8 +87,9 @@ status, and an explicit INTP-T reference linked to 16Personalities.
   (`https://www.goodreads.com/user/show/204394375-norbert-gwiazda`), and 16Personalities
   (`https://www.16personalities.com/profiles/intp-t/m/3k2hbmhmr`).
 - **Absences not to fabricate:** Unverified employment history, commercial claims, or unverified
-  Goodreads ratings when `GOODREADS_RSS_URL` is absent (starter entries in `src/data/reading.json`
-  and `src/content/now/current.md` remain clearly editable by the owner).
+  Goodreads ratings beyond what is exported to `src/data/reading.json` or publicly shown on the
+  Goodreads profile (`src/content/now/current.md` and `src/data/reading.json` remain directly
+  editable by the owner).
 
 ## Product Principles
 
