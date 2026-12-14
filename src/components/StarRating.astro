@@ -1,0 +1,62 @@
+---
+import Icon from '@/components/Icon.astro';
+
+interface Props {
+  rating: number | null;
+  size?: number;
+}
+
+const { rating, size = 12 } = Astro.props;
+
+const stars: readonly ('star-filled' | 'star-half' | 'star-empty')[] = [1, 2, 3, 4, 5].map(
+  (index) => {
+    if (rating === null) {
+      return 'star-empty';
+    }
+    if (rating >= index) {
+      return 'star-filled';
+    }
+    if (rating >= index - 0.5) {
+      return 'star-half';
+    }
+    return 'star-empty';
+  },
+);
+---
+
+{rating !== null ? (
+  <span class="star-rating" role="img" aria-label={`${rating} out of 5 stars`}>
+    {stars.map((starName) => (
+      <Icon
+        name={starName}
+        size={size}
+        class={starName === 'star-empty' ? 'star-muted' : 'star-active'}
+      />
+    ))}
+  </span>
+) : (
+  <span class="star-unrated">Reading</span>
+)}
+
+<style>
+.star-rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  line-height: 1;
+}
+
+.star-active {
+  color: var(--rating-fill);
+}
+
+.star-muted {
+  color: var(--rating-empty);
+}
+
+.star-unrated {
+  font-size: var(--text-xs);
+  font-weight: 500;
+  color: var(--accent-primary);
+}
+</style>

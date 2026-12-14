@@ -1,0 +1,80 @@
+{
+  "repos": [
+    {
+      "name": "respiratory-sound-analysis",
+      "html_url": "https://github.com/gwiazdan/respiratory-sound-analysis",
+      "description": "Acoustic detection and classification of respiratory cycle anomalies (wheezes & crackles) using Deep Learning. B.Sc. Thesis Project @ WUT.",
+      "language": "Jupyter Notebook",
+      "stargazers_count": 2,
+      "fork": false,
+      "pushed_at": "2026-09-12T10:00:00Z"
+    },
+    {
+      "name": "math-workspace",
+      "html_url": "https://github.com/gwiazdan/math-workspace",
+      "description": "Worked mathematical exercises from selected textbooks, written in Typst and compiled into PDF documents.",
+      "language": "Typst",
+      "stargazers_count": 0,
+      "fork": false,
+      "pushed_at": "2026-10-10T10:22:36Z"
+    },
+    {
+      "name": "pdf-asset-extractor",
+      "html_url": "https://github.com/gwiazdan/pdf-asset-extractor",
+      "description": "Desktop utility built with PySide6 and QFluentWidgets to browse PDF folders, extract embedded full-resolution images, and batch-export with optional upscaling.",
+      "language": "Python",
+      "stargazers_count": 0,
+      "fork": false,
+      "pushed_at": "2026-11-05T14:20:00Z"
+    },
+    {
+      "name": "polish-election-calculator",
+      "html_url": "https://github.com/gwiazdan/polish-election-calculator",
+      "description": "Interactive tool designed for exploring various political scenarios for multiple Polish election levels.",
+      "language": "Python",
+      "stargazers_count": 3,
+      "fork": false,
+      "pushed_at": "2026-06-18T12:00:00Z"
+    },
+    {
+      "name": "odas-project",
+      "html_url": "https://github.com/gwiazdan/odas-project",
+      "description": "An application for secure exchange of encrypted messages with authentication and file attachments.",
+      "language": "TypeScript",
+      "stargazers_count": 0,
+      "fork": false,
+      "pushed_at": "2025-05-14T10:00:00Z"
+    },
+    {
+      "name": "mtab-project",
+      "html_url": "https://github.com/gwiazdan/mtab-project",
+      "description": "Fullstack web application simulating an online bookstore.",
+      "language": "TypeScript",
+      "stargazers_count": 1,
+      "fork": false,
+      "pushed_at": "2025-04-20T10:00:00Z"
+    },
+    {
+      "name": "3d-camera",
+      "html_url": "https://github.com/gwiazdan/3d-camera",
+      "description": "Python application simulating a 3D camera with custom perspective projection logic.",
+      "language": "Python",
+      "stargazers_count": 0,
+      "fork": false,
+      "pushed_at": "2025-03-11T10:00:00Z"
+    }
+  ],
+  "mathRelease": {
+    "tag_name": "final-edition",
+    "name": "Book of Proof by Richard Hammack Solutions",
+    "html_url": "https://github.com/gwiazdan/math-workspace/releases/tag/final-edition",
+    "published_at": "2026-10-10T10:22:36Z",
+    "assets": [
+      {
+        "name": "book-of-proof-solutions.pdf",
+        "size": 3059675,
+        "browser_download_url": "https://github.com/gwiazdan/math-workspace/releases/download/final-edition/book-of-proof-solutions.pdf"
+      }
+    ]
+  }
+}

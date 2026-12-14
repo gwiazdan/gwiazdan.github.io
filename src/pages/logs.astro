@@ -1,0 +1,369 @@
+---
+import Icon from '@/components/Icon.astro';
+import StarRating from '@/components/StarRating.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getGoodreadsData } from '@/lib/feeds/goodreads';
+import { getLetterboxdData } from '@/lib/feeds/letterboxd';
+import { SITE } from '@/lib/site';
+
+const [goodreadsData, letterboxdData] = await Promise.all([
+  getGoodreadsData(),
+  getLetterboxdData(),
+]);
+---
+
+<BaseLayout
+  title={`Reading & Films — ${SITE.name}`}
+  description={`Goodreads reading log and Letterboxd film diary of ${SITE.name}.`}
+>
+  <div class="subpage-container">
+    <header class="subpage-header">
+      <div>
+        <h1>Reading &amp; Films</h1>
+        <p class="subpage-lead">Books from Goodreads and recent watches synced from Letterboxd.</p>
+      </div>
+      <div class="header-links">
+        <a
+          href={SITE.links.goodreads}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-secondary"
+        >
+          <Icon name="book" size={15} />
+          <span>Goodreads</span>
+          <Icon name="arrow-up-right" size={13} />
+        </a>
+        <a
+          href={SITE.links.letterboxd}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-secondary"
+        >
+          <Icon name="film" size={15} />
+          <span>Letterboxd</span>
+          <Icon name="arrow-up-right" size={13} />
+        </a>
+      </div>
+    </header>
+
+    <section id="reading" class="section-block" aria-labelledby="reading-heading">
+      <div class="section-head">
+        <h2 id="reading-heading">Goodreads — Reading Log</h2>
+        <a
+          href={SITE.links.goodreads}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="section-link"
+        >
+          <span>Full Goodreads profile</span>
+          <Icon name="arrow-up-right" size={13} />
+        </a>
+      </div>
+
+      <div class="books-grid">
+        {goodreadsData.books.map((book) => (
+          <a href={book.url} target="_blank" rel="noopener noreferrer" class="bento-card book-card">
+            {book.coverUrl ? (
+              <img
+                src={book.coverUrl}
+                alt={`Cover of ${book.title}`}
+                width={54}
+                height={80}
+                loading="lazy"
+                decoding="async"
+                referrerpolicy="no-referrer"
+                class="book-cover"
+              />
+            ) : (
+              <span
+                class="book-cover-fallback"
+                style={book.accentColor ? `background-color: ${book.accentColor}` : undefined}
+                aria-hidden="true"
+              >
+                <span class="book-spine" />
+                <span class="book-abbr">
+                  {book.title
+                    .split(' ')
+                    .slice(0, 2)
+                    .map((word) => word[0])
+                    .join('')}
+                </span>
+              </span>
+            )}
+            <div class="book-body">
+              <h3>{book.title}</h3>
+              <p class="book-author">{book.author}</p>
+              <div class="book-meta">
+                <StarRating rating={book.rating} size={13} />
+                <span class="shelf-tag mono">{book.shelf}</span>
+              </div>
+            </div>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section id="films" class="section-block" aria-labelledby="films-heading">
+      <div class="section-head">
+        <h2 id="films-heading">Letterboxd — Recent Films</h2>
+        <a
+          href={SITE.links.letterboxd}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="section-link"
+        >
+          <span>Full Letterboxd diary</span>
+          <Icon name="arrow-up-right" size={13} />
+        </a>
+      </div>
+
+      <div class="films-grid">
+        {letterboxdData.films.slice(0, 12).map((film) => (
+          <a href={film.url} target="_blank" rel="noopener noreferrer" class="bento-card film-card">
+            {film.posterUrl ? (
+              <img
+                src={film.posterUrl}
+                alt={`Poster for ${film.title} (${film.year})`}
+                width={120}
+                height={180}
+                loading="lazy"
+                decoding="async"
+                referrerpolicy="no-referrer"
+                class="film-poster"
+              />
+            ) : (
+              <span class="film-poster-fallback" aria-hidden="true">
+                <Icon name="film" size={24} />
+              </span>
+            )}
+            <div class="film-body">
+              <h3>{film.title}</h3>
+              <p class="film-meta mono tabular-nums">
+                <span>{film.year}</span>
+                {film.watchedDate && (
+                  <>
+                    <span aria-hidden="true">·</span>
+                    <span>{film.watchedDate}</span>
+                  </>
+                )}
+              </p>
+              <StarRating rating={film.rating} size={13} />
+            </div>
+          </a>
+        ))}
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+.header-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.section-block + .section-block {
+  margin-top: 44px;
+}
+
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.section-head h2 {
+  font-size: var(--text-md);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.section-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 36px;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--accent-primary);
+}
+
+.section-link:hover {
+  color: var(--accent-primary-hover);
+  text-decoration: underline;
+}
+
+.books-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.book-card {
+  padding: 16px;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.book-card:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.book-cover {
+  width: 54px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-default);
+  flex-shrink: 0;
+}
+
+.book-cover-fallback {
+  position: relative;
+  width: 54px;
+  height: 80px;
+  border-radius: var(--radius-xs);
+  background-color: var(--book-cover-default);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--book-cover-ink);
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  font-weight: 700;
+  overflow: hidden;
+  box-shadow: inset 0 0 0 1px var(--book-cover-rim);
+}
+
+.book-spine {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 6px;
+  background-color: var(--book-cover-spine);
+}
+
+.book-abbr {
+  padding-left: 4px;
+}
+
+.book-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.book-body h3 {
+  font-size: var(--text-base);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.book-author {
+  font-size: var(--text-sm);
+  color: var(--ink-secondary);
+}
+
+.book-meta {
+  margin-top: 6px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.shelf-tag {
+  font-size: var(--text-xs);
+  color: var(--ink-secondary);
+  background-color: var(--bg-subtle);
+  padding: 2px 7px;
+  border-radius: var(--radius-xs);
+}
+
+.films-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-grid);
+}
+
+.film-card {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.film-card:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.film-poster {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border-bottom: 1px solid var(--border-subtle);
+  background-color: var(--bg-subtle);
+}
+
+.film-poster-fallback {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--bg-subtle);
+  color: var(--ink-muted);
+}
+
+.film-body {
+  padding: 12px 14px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.film-body h3 {
+  font-size: var(--text-base);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.film-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--text-xs);
+  color: var(--ink-muted);
+  margin-bottom: 4px;
+}
+
+@media (max-width: 820px) {
+  .section-link {
+    min-height: 44px;
+  }
+
+  .films-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .books-grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>

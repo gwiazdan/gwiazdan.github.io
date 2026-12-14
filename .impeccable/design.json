@@ -1,0 +1,201 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-14T02:32:00Z",
+  "title": "Design System: Norbert Gwiazda Portfolio",
+  "extensions": {
+    "colorMeta": {
+      "cobalt-action": {
+        "role": "primary",
+        "displayName": "Cobalt Action",
+        "canonical": "#1d4ed8",
+        "tonalRamp": [
+          "#0c1b44",
+          "#142a6b",
+          "#1e3a8a",
+          "#1d4ed8",
+          "#2563eb",
+          "#60a5fa",
+          "#bfdbfe",
+          "#eff6ff"
+        ]
+      },
+      "canvas-light": {
+        "role": "neutral",
+        "displayName": "Canvas Light",
+        "canonical": "#f8f9fb",
+        "tonalRamp": [
+          "#111827",
+          "#1f2937",
+          "#374151",
+          "#4b5563",
+          "#57606f",
+          "#d1d5db",
+          "#e5e7eb",
+          "#f8f9fb"
+        ]
+      },
+      "ink-slate": {
+        "role": "neutral",
+        "displayName": "Ink Slate",
+        "canonical": "#111827",
+        "tonalRamp": [
+          "#090d16",
+          "#111827",
+          "#1f2937",
+          "#374151",
+          "#4b5563",
+          "#57606f",
+          "#9ca3af",
+          "#f3f4f6"
+        ]
+      },
+      "emerald-live": {
+        "role": "tertiary",
+        "displayName": "Emerald Live",
+        "canonical": "#10b981",
+        "tonalRamp": [
+          "#064e3b",
+          "#065f46",
+          "#047857",
+          "#059669",
+          "#10b981",
+          "#34d399",
+          "#a7f3d0",
+          "#ecfdf5"
+        ]
+      },
+      "amber-star": {
+        "role": "secondary",
+        "displayName": "Amber Star",
+        "canonical": "#d97706",
+        "tonalRamp": [
+          "#451a03",
+          "#78350f",
+          "#92400e",
+          "#b45309",
+          "#d97706",
+          "#f59e0b",
+          "#fde68a",
+          "#fffbeb"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Subpage Display", "purpose": "Primary route titles." },
+      "headline": {
+        "displayName": "Card Headline",
+        "purpose": "Homepage identity & release title."
+      },
+      "title": { "displayName": "Plate Title", "purpose": "Bento section titles." },
+      "body": { "displayName": "Body", "purpose": "Standard UI copy, buttons, tables, prose." },
+      "body-compact": {
+        "displayName": "Compact Body",
+        "purpose": "Dense bento summaries & lists."
+      },
+      "mono": { "displayName": "Mono Metadata", "purpose": "Domains, tags, filenames, dates." },
+      "micro": { "displayName": "Micro Label", "purpose": "Specimen running head." },
+      "math": { "displayName": "Math Specimen", "purpose": "Typeset proof excerpt." }
+    },
+    "shadows": [
+      {
+        "name": "card-rest",
+        "value": "0 1px 2px rgba(17, 24, 39, 0.04)",
+        "purpose": "Quiet hairline lift for bento plates over the light canvas."
+      },
+      {
+        "name": "paper-specimen",
+        "value": "0 2px 6px rgba(17, 24, 39, 0.05)",
+        "purpose": "Gentle elevation for the miniature Typst proof sheet."
+      },
+      {
+        "name": "card-hover",
+        "value": "0 4px 12px rgba(17, 24, 39, 0.06)",
+        "purpose": "Subtle hover elevation for clickable subpage book and film cards."
+      }
+    ],
+    "motion": [
+      {
+        "name": "interactive-ease",
+        "value": "150ms ease",
+        "purpose": "Crisp color and border transitions on links, buttons, and cells."
+      }
+    ],
+    "breakpoints": [
+      { "name": "mobile", "value": "720px" },
+      { "name": "tablet", "value": "820px" },
+      { "name": "desktop-lock", "value": "1080px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "High-contrast engineering cobalt button for PDF download and Contact CTA.",
+      "html": "<a href=\"#\" class=\"ds-btn-primary\">Download Solutions PDF</a>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 38px; padding: 9px 16px; border-radius: 8px; background: #1d4ed8; color: #ffffff; font: 500 14px/1.2 'Geist Variable', system-ui, sans-serif; text-decoration: none; transition: background-color 150ms ease; } .ds-btn-primary:hover { background: #1e3a8a; } .ds-btn-primary:focus-visible { outline: 2px solid #1d4ed8; outline-offset: 2px; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Hairline-bordered utility button for external GitHub, Goodreads, and Letterboxd links.",
+      "html": "<a href=\"#\" class=\"ds-btn-secondary\">github.com/gwiazdan</a>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; gap: 6px; min-height: 38px; padding: 8px 14px; border-radius: 8px; background: #ffffff; border: 1px solid #e5e7eb; color: #111827; font: 500 14px/1.2 'Geist Variable', system-ui, sans-serif; text-decoration: none; transition: border-color 150ms ease, background-color 150ms ease; } .ds-btn-secondary:hover { border-color: #d1d5db; background: #f9fafb; } .ds-btn-secondary:focus-visible { outline: 2px solid #1d4ed8; outline-offset: 2px; }"
+    },
+    {
+      "name": "MBTI Pill",
+      "kind": "chip",
+      "refersTo": "mbti-pill",
+      "description": "Compact pill linking Norbert's INTP-T profile to 16Personalities.",
+      "html": "<a href=\"#\" class=\"ds-pill\">INTP-T (16Personalities)</a>",
+      "css": ".ds-pill { display: inline-flex; align-items: center; gap: 5px; min-height: 30px; padding: 4px 10px; border-radius: 999px; background: #f3f5f8; border: 1px solid #e5e7eb; color: #111827; font: 500 12px/1.3 'Geist Variable', system-ui, sans-serif; text-decoration: none; transition: background-color 150ms ease, border-color 150ms ease; } .ds-pill:hover { background: #eff6ff; border-color: #bfdbfe; color: #1e3a8a; }"
+    },
+    {
+      "name": "Bento Card",
+      "kind": "card",
+      "refersTo": "bento-card",
+      "description": "Primary daylight container holding each portfolio domain.",
+      "html": "<div class=\"ds-card\"><h3 class=\"ds-card-title\">Now (/now)</h3><p class=\"ds-card-body\">Proof-based mathematics typeset in Typst and static web tooling.</p></div>",
+      "css": ".ds-card { background: #ffffff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 16px 20px; box-shadow: 0 1px 2px rgba(17, 24, 39, 0.04); font-family: 'Geist Variable', system-ui, sans-serif; } .ds-card-title { margin: 0 0 6px; font-size: 16px; font-weight: 600; color: #111827; } .ds-card-body { margin: 0; font-size: 13px; color: #4b5563; line-height: 1.5; }"
+    },
+    {
+      "name": "Typst Math Preview",
+      "kind": "custom",
+      "refersTo": "bento-card",
+      "description": "Miniature white mathematical proof sheet recessed in a token-driven gray tray.",
+      "html": "<div class=\"ds-math-frame\"><div class=\"ds-math-paper\"><strong>Proposition 4.1.</strong> If <em>A</em> and <em>B</em> are sets, then <em>A ∩ B ⊆ A</em>.</div></div>",
+      "css": ".ds-math-frame { padding: 10px 12px 0; border-radius: 8px; background: linear-gradient(180deg, #f3f4f6 0%, #e9edf3 100%); border: 1px solid #eef0f3; } .ds-math-paper { background: #ffffff; border: 1px solid #e5e7eb; border-bottom: 0; border-radius: 6px 6px 0 0; padding: 10px 12px; font: 400 13px/1.48 'STIX Two Text', Georgia, serif; color: #1f2937; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Daylight Engineering Index",
+    "overview": "This design system delivers a calm, high-signal daylight developer bento (The Usual) built for instant scanning by both technical recruiters and fellow software engineers. Rather than padding pages with dark-mode clichés or scrolling marketing heroes, every engineering artifact—GitHub repositories, a Typst-compiled mathematics solutions PDF, active /now pursuits, live Letterboxd watches, Goodreads books, and the INTP-T identity link—lives inside crisp white plates bounded by hairline borders on an airy off-white canvas.",
+    "keyCharacteristics": [
+      "High-contrast daylight clarity (color-scheme: light) with pure white bento plates over a cool-light canvas (#f8f9fb).",
+      "Disciplined engineering cobalt accent (#1d4ed8 / #1e3a8a, 6.70:1 contrast on white) reserved strictly for primary actions and interactive links.",
+      "Three self-hosted font voices: Geist Variable for interface clarity, JetBrains Mono Variable for tabular metadata and filenames, and STIX Two Text (latin WOFF2 subset) scoped exclusively to the Typst mathematics proof preview.",
+      "Zero client-side JavaScript and zero nested card chrome; dense multi-item areas use hairline ruled matrices (1px separators)."
+    ],
+    "rules": [
+      {
+        "name": "The Single Accent Rule",
+        "body": "Reserve Cobalt Action (#1d4ed8) strictly for clickable links, primary buttons, and active navigation states; never decorate static headings or passive dividers with blue.",
+        "section": "colors"
+      }
+    ],
+    "dos": [
+      "Do use only the documented --text-*, --radius-*, and color tokens from tokens.css.",
+      "Do keep the desktop homepage (/) fitting one viewport at 100% zoom while allowing safe overflow-y: auto fallback under browser text zoom.",
+      "Do use hairline ruled matrices (1px dividers) instead of nested rounded cards inside bento plates.",
+      "Do render all icons as consistent authored SVGs (Icon.astro) rather than raw Unicode emoji.",
+      "Do preserve graceful fallback JSON snapshots so bun run build never breaks offline."
+    ],
+    "donts": [
+      "Don't add eyebrow/kicker labels above card or page headings.",
+      "Don't hardcode hex colors or ad-hoc font sizes inside component <style> blocks.",
+      "Don't introduce client-side JavaScript for static data that can sync at build time.",
+      "Don't kill color feedback globally in prefers-reduced-motion; target movement only."
+    ]
+  }
+}

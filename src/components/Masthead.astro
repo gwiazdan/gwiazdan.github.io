@@ -1,0 +1,216 @@
+---
+import Icon from '@/components/Icon.astro';
+import { SITE } from '@/lib/site';
+
+interface Props {
+  currentPath: string;
+}
+
+const { currentPath } = Astro.props;
+
+function isActive(href: string): boolean {
+  const normalized = currentPath.replace(/\/$/, '') || '/';
+  return normalized === href;
+}
+---
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <a href="/" class="brand" aria-label={`${SITE.name} — Home`}>
+      <span class="brand-name">{SITE.name}</span>
+      <span class="brand-meta">
+        <span class="mono">{SITE.domain}</span>
+        <span class="meta-sep" aria-hidden="true">·</span>
+        <span class="status-dot" aria-hidden="true" />
+        <span>{SITE.role}</span>
+      </span>
+    </a>
+
+    <nav class="primary-nav" aria-label="Primary navigation">
+      {SITE.nav.map((item) => (
+        <a
+          href={item.href}
+          class:list={['nav-link', { 'nav-link-active': isActive(item.href) }]}
+          aria-current={isActive(item.href) ? 'page' : undefined}
+        >
+          {item.label}
+        </a>
+      ))}
+    </nav>
+
+    <div class="masthead-actions">
+      <a
+        href={SITE.links.github}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="icon-link"
+        aria-label="GitHub profile"
+      >
+        <Icon name="github" size={18} />
+      </a>
+      <a
+        href={SITE.links.linkedin}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="icon-link"
+        aria-label="LinkedIn profile"
+      >
+        <Icon name="linkedin" size={18} />
+      </a>
+      <a href="/about#contact" class="btn-primary contact-btn">Contact</a>
+    </div>
+  </div>
+</header>
+
+<style>
+.masthead {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background-color: var(--bg-surface);
+  border-bottom: 1px solid var(--border-default);
+}
+
+.masthead-inner {
+  width: 100%;
+  max-width: var(--container-max);
+  min-height: var(--header-height);
+  margin: 0 auto;
+  padding: 6px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+  padding: 2px 0;
+}
+
+.brand-name {
+  font-size: var(--text-md);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink-primary);
+  line-height: 1.2;
+}
+
+.brand-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--text-xs);
+  color: var(--ink-muted);
+  line-height: 1.2;
+}
+
+.meta-sep {
+  color: var(--border-strong);
+}
+
+.status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background-color: var(--status-active);
+  flex-shrink: 0;
+}
+
+.primary-nav {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  font-size: var(--text-base);
+  font-weight: 500;
+  color: var(--ink-secondary);
+  padding: 4px 2px;
+  border-bottom: 2px solid transparent;
+  transition:
+    color 150ms ease,
+    border-color 150ms ease;
+}
+
+.nav-link:hover {
+  color: var(--ink-primary);
+}
+
+.nav-link-active {
+  color: var(--ink-primary);
+  border-bottom-color: var(--accent-primary);
+}
+
+.masthead-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.icon-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-inner);
+  color: var(--ink-secondary);
+  transition:
+    color 150ms ease,
+    background-color 150ms ease;
+}
+
+.icon-link:hover {
+  color: var(--ink-primary);
+  background-color: var(--bg-subtle);
+}
+
+.contact-btn {
+  min-height: 36px;
+  padding: 7px 14px;
+  font-size: var(--text-sm);
+}
+
+@media (max-width: 820px) {
+  .masthead-inner {
+    flex-wrap: wrap;
+    padding: 8px 16px;
+    gap: 8px;
+  }
+
+  .primary-nav {
+    order: 3;
+    width: 100%;
+    gap: 16px;
+    overflow-x: auto;
+    padding-top: 2px;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .nav-link {
+    min-height: 44px;
+    white-space: nowrap;
+  }
+
+  .icon-link {
+    width: 44px;
+    height: 44px;
+  }
+
+  .contact-btn {
+    min-height: 44px;
+  }
+
+  .brand-meta {
+    display: none;
+  }
+}
+</style>

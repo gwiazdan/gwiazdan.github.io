@@ -1,0 +1,268 @@
+---
+import Icon from '@/components/Icon.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getGithubData, getLanguageColor } from '@/lib/feeds/github';
+import { SITE } from '@/lib/site';
+
+const githubData = await getGithubData();
+
+function formatDate(iso: string): string {
+  const parsed = new Date(iso);
+  if (Number.isNaN(parsed.getTime())) {
+    return '';
+  }
+  return parsed.toISOString().slice(0, 10);
+}
+---
+
+<BaseLayout
+  title={`Projects — ${SITE.name}`}
+  description={`Open-source and engineering repositories by ${SITE.name} synced from GitHub.`}
+>
+  <div class="subpage-container">
+    <header class="subpage-header">
+      <div>
+        <h1>Projects</h1>
+        <p class="subpage-lead">
+          Selected software engineering repositories synced directly from GitHub, spanning deep
+          learning research, desktop utilities, web applications, and Typst tooling.
+        </p>
+      </div>
+      <a href={SITE.links.github} target="_blank" rel="noopener noreferrer" class="btn-secondary">
+        <Icon name="github" size={16} />
+        <span>github.com/{SITE.githubUsername}</span>
+        <Icon name="arrow-up-right" size={14} />
+      </a>
+    </header>
+
+    <section aria-labelledby="featured-heading" class="section-block">
+      <h2 id="featured-heading" class="section-heading">Featured Repositories</h2>
+      <div class="projects-grid">
+        {githubData.featuredRepos.map((repo) => (
+          <article class="bento-card project-card">
+            <div class="project-head">
+              <h3>
+                <a href={repo.url} target="_blank" rel="noopener noreferrer" class="project-link">
+                  <span>{repo.name}</span>
+                  <Icon name="arrow-up-right" size={14} />
+                </a>
+              </h3>
+              {repo.stars > 0 && (
+                <span class="project-stars tabular-nums">
+                  <Icon name="star-filled" size={12} class="star-icon" />
+                  <span>{repo.stars}</span>
+                </span>
+              )}
+            </div>
+            <p class="project-desc">{repo.description}</p>
+            <div class="project-footer">
+              <span class="lang-tag">
+                <span
+                  class="lang-dot"
+                  style={`background-color: ${getLanguageColor(repo.language)}`}
+                  aria-hidden="true"
+                />
+                <span>{repo.language}</span>
+              </span>
+              <span class="mono tabular-nums project-date">
+                Updated {formatDate(repo.pushedAt)}
+              </span>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section aria-labelledby="all-repos-heading" class="section-block">
+      <h2 id="all-repos-heading" class="section-heading">All Public Repositories</h2>
+      <div class="bento-card table-wrap">
+        <table class="repos-table">
+          <thead>
+            <tr>
+              <th scope="col">Repository</th>
+              <th scope="col">Description</th>
+              <th scope="col">Language</th>
+              <th scope="col" class="col-num">Updated</th>
+            </tr>
+          </thead>
+          <tbody>
+            {githubData.repos.map((repo) => (
+              <tr>
+                <td class="col-repo">
+                  <a href={repo.url} target="_blank" rel="noopener noreferrer" class="table-link">
+                    {repo.name}
+                  </a>
+                </td>
+                <td class="col-desc">{repo.description}</td>
+                <td class="col-lang">
+                  <span class="lang-tag">
+                    <span
+                      class="lang-dot"
+                      style={`background-color: ${getLanguageColor(repo.language)}`}
+                      aria-hidden="true"
+                    />
+                    <span>{repo.language}</span>
+                  </span>
+                </td>
+                <td class="col-num mono tabular-nums">{formatDate(repo.pushedAt)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+.section-block + .section-block {
+  margin-top: 36px;
+}
+
+.section-heading {
+  font-size: var(--text-md);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  margin-bottom: 14px;
+  color: var(--ink-primary);
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-grid);
+}
+
+.project-card {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.project-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.project-head h3 {
+  font-size: var(--text-md);
+  font-weight: 600;
+}
+
+.project-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--ink-primary);
+}
+
+.project-link:hover {
+  color: var(--accent-primary);
+}
+
+.project-stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+}
+
+.star-icon {
+  color: var(--rating-fill);
+}
+
+.project-desc {
+  font-size: var(--text-base);
+  color: var(--ink-secondary);
+  line-height: 1.55;
+}
+
+.project-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-subtle);
+  font-size: var(--text-xs);
+  color: var(--ink-muted);
+}
+
+.lang-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.lang-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-pill);
+  flex-shrink: 0;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+.repos-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-base);
+}
+
+.repos-table th {
+  text-align: left;
+  padding: 12px 16px;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--ink-muted);
+  border-bottom: 1px solid var(--border-default);
+  background-color: var(--bg-hover);
+}
+
+.repos-table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border-subtle);
+  vertical-align: top;
+}
+
+.repos-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.table-link {
+  font-weight: 600;
+  color: var(--accent-primary);
+  white-space: nowrap;
+}
+
+.table-link:hover {
+  color: var(--accent-primary-hover);
+  text-decoration: underline;
+}
+
+.col-desc {
+  color: var(--ink-secondary);
+  max-width: 48ch;
+}
+
+.col-num {
+  text-align: right;
+  white-space: nowrap;
+  color: var(--ink-muted);
+  font-size: var(--text-xs);
+}
+
+@media (max-width: 720px) {
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>

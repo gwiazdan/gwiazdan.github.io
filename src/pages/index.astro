@@ -1,10 +1,827 @@
 ---
+import { getEntry } from 'astro:content';
+import Icon from '@/components/Icon.astro';
+import MathPreview from '@/components/MathPreview.astro';
+import StarRating from '@/components/StarRating.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getGithubData, getLanguageColor } from '@/lib/feeds/github';
+import { getGoodreadsData } from '@/lib/feeds/goodreads';
+import { getLetterboxdData } from '@/lib/feeds/letterboxd';
+import { SITE } from '@/lib/site';
+
+const [githubData, goodreadsData, letterboxdData, nowEntry] = await Promise.all([
+  getGithubData(),
+  getGoodreadsData(),
+  getLetterboxdData(),
+  getEntry('now', 'current'),
+]);
+
+const recentBooks = goodreadsData.books.slice(0, 3);
+const recentFilms = letterboxdData.films.slice(0, 3);
+const nowBullets = nowEntry
+  ? [...nowEntry.data.studying.slice(0, 2), ...nowEntry.data.building.slice(0, 2)]
+  : [];
+const latestUpdates = nowEntry ? nowEntry.data.updates.slice(0, 3) : [];
 ---
 
-<BaseLayout title="Norbert Gwiazda — Portfolio">
-  <main>
-    <h1>Norbert Gwiazda</h1>
-    <p>Portfolio under construction.</p>
-  </main>
+<BaseLayout title={`${SITE.name} — ${SITE.role}`} viewportLock={true}>
+  <div class="bento-shell">
+    <div class="bento-grid">
+      <!-- Row 1 Left: Identity & INTP-T -->
+      <section class="bento-card card-intro" aria-labelledby="intro-heading">
+        <div class="intro-top">
+          <h1 id="intro-heading" class="intro-title">{SITE.role}</h1>
+          <span class="monogram" aria-hidden="true">{SITE.monogram}</span>
+        </div>
+
+        <p class="intro-bio">{SITE.bioShort}</p>
+
+        <div class="intro-pills">
+          <a href={SITE.mbti.url} target="_blank" rel="noopener noreferrer" class="mbti-pill">
+            <span>{SITE.mbti.label}</span>
+            <Icon name="arrow-up-right" size={13} />
+          </a>
+          <a href="/about" class="about-link">
+            <span>About</span>
+            <Icon name="arrow-right" size={13} />
+          </a>
+        </div>
+
+        <div class="intro-meta">
+          <span class="meta-item">
+            <Icon name="map-pin" size={14} />
+            <span>{SITE.location}</span>
+          </span>
+          <a
+            href={SITE.links.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="meta-item meta-link"
+          >
+            <Icon name="linkedin" size={14} />
+            <span>in/gwiazdan</span>
+          </a>
+        </div>
+
+        <p class="intro-stack mono">{SITE.stack.join(' · ')}</p>
+      </section>
+
+      <!-- Row 1 Right: GitHub Repositories -->
+      <section class="bento-card card-repos" aria-labelledby="repos-heading">
+        <div class="card-header">
+          <h2 id="repos-heading" class="card-title">
+            <Icon name="github" size={17} />
+            <span>GitHub Repositories</span>
+          </h2>
+          <a href="/projects" class="card-more">
+            <span>View all</span>
+            <Icon name="arrow-right" size={14} />
+          </a>
+        </div>
+
+        <div class="repos-matrix">
+          {githubData.featuredRepos.map((repo) => (
+            <a href={repo.url} target="_blank" rel="noopener noreferrer" class="repo-cell">
+              <div class="repo-cell-head">
+                <span class="repo-name">{repo.name}</span>
+                <Icon name="arrow-up-right" size={13} class="repo-ext" />
+              </div>
+              <p class="repo-desc">{repo.description}</p>
+              <div class="repo-meta">
+                <span class="repo-lang">
+                  <span
+                    class="lang-dot"
+                    style={`background-color: ${getLanguageColor(repo.language)}`}
+                    aria-hidden="true"
+                  />
+                  <span>{repo.language}</span>
+                </span>
+                {repo.stars > 0 && (
+                  <span class="repo-stars tabular-nums">
+                    <Icon name="star-filled" size={11} class="repo-star-icon" />
+                    <span>{repo.stars}</span>
+                  </span>
+                )}
+              </div>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <!-- Row 2 Left: Math Solutions & Proofs (Typst PDF) -->
+      <section class="bento-card card-math" aria-labelledby="math-heading">
+        <div class="card-header">
+          <div>
+            <h2 id="math-heading" class="card-title">Math Solutions &amp; Proofs</h2>
+            <p class="card-subtitle">Typst-compiled monograph · {SITE.mathRepo}</p>
+          </div>
+          <a href="/math" class="card-more">
+            <span>Details</span>
+            <Icon name="arrow-right" size={14} />
+          </a>
+        </div>
+
+        <div class="math-preview-wrap">
+          <MathPreview compact={true} />
+        </div>
+
+        <div class="math-actions">
+          <a
+            href={githubData.mathRelease.pdfUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-primary math-download"
+          >
+            <Icon name="download" size={15} />
+            <span>Download Solutions PDF</span>
+          </a>
+          <p class="math-caption mono tabular-nums">
+            {githubData.mathRelease.pdfName} · {githubData.mathRelease.pdfSizeLabel}
+          </p>
+        </div>
+      </section>
+
+      <!-- Row 2 Center: Now + Latest Logs -->
+      <div class="stack-col">
+        <section class="bento-card card-now" aria-labelledby="now-heading">
+          <div class="card-header">
+            <div>
+              <h2 id="now-heading" class="card-title">Now (/now)</h2>
+              <p class="card-subtitle">What I&apos;m focused on right now</p>
+            </div>
+            <a href="/now" class="card-more">
+              <span>Expand</span>
+              <Icon name="arrow-right" size={14} />
+            </a>
+          </div>
+
+          <ul class="now-list">
+            {nowBullets.map((item) => <li>{item}</li>)}
+          </ul>
+        </section>
+
+        <section class="bento-card card-updates" aria-labelledby="updates-heading">
+          <div class="card-header">
+            <h2 id="updates-heading" class="card-title">Latest Logs</h2>
+          </div>
+
+          <ul class="updates-list">
+            {latestUpdates.map((entry) => (
+              <li>
+                <span class="update-date mono tabular-nums">{entry.date}</span>
+                <span class="update-label">{entry.label}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </div>
+
+      <!-- Row 2 Right: Goodreads + Letterboxd -->
+      <div class="stack-col">
+        <section class="bento-card card-media" aria-labelledby="goodreads-heading">
+          <div class="card-header">
+            <h2 id="goodreads-heading" class="card-title">Goodreads · Recent Books</h2>
+            <a href="/logs#reading" class="card-more">
+              <span>All</span>
+              <Icon name="arrow-right" size={14} />
+            </a>
+          </div>
+
+          <div class="media-row">
+            {recentBooks.map((book) => (
+              <a href={book.url} target="_blank" rel="noopener noreferrer" class="media-item">
+                {book.coverUrl ? (
+                  <img
+                    src={book.coverUrl}
+                    alt={`Cover of ${book.title}`}
+                    width={42}
+                    height={62}
+                    loading="lazy"
+                    decoding="async"
+                    referrerpolicy="no-referrer"
+                    class="media-cover"
+                  />
+                ) : (
+                  <span
+                    class="book-cover-fallback"
+                    style={book.accentColor ? `background-color: ${book.accentColor}` : undefined}
+                    aria-hidden="true"
+                  >
+                    <span class="book-cover-spine" />
+                    <span class="book-cover-abbr">
+                      {book.title
+                        .split(' ')
+                        .slice(0, 2)
+                        .map((w) => w[0])
+                        .join('')}
+                    </span>
+                  </span>
+                )}
+                <span class="media-info">
+                  <span class="media-title">{book.title}</span>
+                  <StarRating rating={book.rating} size={11} />
+                </span>
+              </a>
+            ))}
+          </div>
+        </section>
+
+        <section class="bento-card card-media" aria-labelledby="letterboxd-heading">
+          <div class="card-header">
+            <h2 id="letterboxd-heading" class="card-title">Letterboxd · Recent Films</h2>
+            <a href="/logs#films" class="card-more">
+              <span>All</span>
+              <Icon name="arrow-right" size={14} />
+            </a>
+          </div>
+
+          <div class="media-row">
+            {recentFilms.map((film) => (
+              <a href={film.url} target="_blank" rel="noopener noreferrer" class="media-item">
+                {film.posterUrl ? (
+                  <img
+                    src={film.posterUrl}
+                    alt={`Poster for ${film.title} (${film.year})`}
+                    width={42}
+                    height={62}
+                    loading="lazy"
+                    decoding="async"
+                    referrerpolicy="no-referrer"
+                    class="media-cover"
+                  />
+                ) : (
+                  <span class="film-cover-fallback" aria-hidden="true">
+                    <Icon name="film" size={16} />
+                  </span>
+                )}
+                <span class="media-info">
+                  <span class="media-title">{film.title}</span>
+                  <StarRating rating={film.rating} size={11} />
+                </span>
+              </a>
+            ))}
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
 </BaseLayout>
+
+<style>
+.bento-shell {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 14px 24px 14px;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.bento-grid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-rows: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: var(--space-grid);
+}
+
+/* Grid placement */
+.card-intro {
+  grid-column: span 4;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.card-repos {
+  grid-column: span 8;
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 0;
+}
+
+.card-math {
+  grid-column: span 4;
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 0;
+}
+
+.stack-col {
+  grid-column: span 4;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-grid);
+  min-height: 0;
+}
+
+/* Shared card header */
+.card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.card-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--text-md);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--ink-primary);
+  line-height: 1.3;
+}
+
+.card-subtitle {
+  margin-top: 2px;
+  font-size: var(--text-xs);
+  color: var(--ink-muted);
+}
+
+.card-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 28px;
+  padding: 2px 6px;
+  margin: -2px -6px 0 0;
+  border-radius: var(--radius-xs);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--accent-primary);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.card-more:hover {
+  color: var(--accent-primary-hover);
+  text-decoration: underline;
+}
+
+/* Intro card */
+.intro-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.intro-title {
+  font-size: var(--text-lg);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+
+.monogram {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-default);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: var(--ink-primary);
+  flex-shrink: 0;
+}
+
+.intro-bio {
+  font-size: var(--text-base);
+  color: var(--ink-secondary);
+  line-height: 1.5;
+}
+
+.intro-pills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.mbti-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 30px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-default);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  color: var(--ink-primary);
+  transition:
+    border-color 150ms ease,
+    color 150ms ease,
+    background-color 150ms ease;
+}
+
+.mbti-pill:hover {
+  border-color: var(--accent-soft-border);
+  background-color: var(--accent-soft);
+  color: var(--accent-primary-hover);
+}
+
+.about-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 30px;
+  padding: 2px 6px;
+  border-radius: var(--radius-xs);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  color: var(--accent-primary);
+}
+
+.about-link:hover {
+  color: var(--accent-primary-hover);
+  text-decoration: underline;
+}
+
+.intro-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  font-size: var(--text-sm);
+  color: var(--ink-secondary);
+}
+
+.meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.meta-link {
+  min-height: 28px;
+}
+
+.meta-link:hover {
+  color: var(--accent-primary);
+}
+
+.intro-stack {
+  padding-top: 8px;
+  border-top: 1px solid var(--border-subtle);
+  font-size: var(--text-xs);
+  color: var(--ink-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* GitHub 2x2 ruled matrix (zero nested rounded cards) */
+.repos-matrix {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  background-color: var(--border-default);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-inner);
+  overflow: hidden;
+}
+
+.repo-cell {
+  background-color: var(--bg-hover);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+  transition: background-color 150ms ease;
+  min-width: 0;
+}
+
+.repo-cell:hover {
+  background-color: var(--accent-soft);
+}
+
+.repo-cell-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.repo-name {
+  font-size: var(--text-base);
+  font-weight: 600;
+  color: var(--ink-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.repo-ext {
+  color: var(--ink-muted);
+  flex-shrink: 0;
+}
+
+.repo-cell:hover .repo-name,
+.repo-cell:hover .repo-ext {
+  color: var(--accent-primary-hover);
+}
+
+.repo-desc {
+  font-size: var(--text-sm);
+  color: var(--ink-secondary);
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.repo-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: var(--text-xs);
+  color: var(--ink-muted);
+}
+
+.repo-lang,
+.repo-stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.lang-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-pill);
+  flex-shrink: 0;
+}
+
+.repo-star-icon {
+  color: var(--rating-fill);
+}
+
+/* Math card */
+.math-preview-wrap {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.math-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.math-download {
+  width: 100%;
+}
+
+.math-caption {
+  text-align: center;
+  font-size: var(--text-xs);
+  color: var(--ink-muted);
+}
+
+/* Now + Latest Updates */
+.card-now {
+  flex: 1.25;
+  padding: 15px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+}
+
+.now-list {
+  padding-left: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: var(--text-sm);
+  color: var(--ink-secondary);
+  line-height: 1.4;
+}
+
+.now-list li::marker {
+  color: var(--accent-primary);
+}
+
+.card-updates {
+  flex: 0.85;
+  padding: 14px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+}
+
+.updates-list {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: var(--text-sm);
+}
+
+.updates-list li {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 8px;
+  align-items: baseline;
+}
+
+.update-date {
+  font-size: var(--text-xs);
+  color: var(--ink-muted);
+}
+
+.update-label {
+  color: var(--ink-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Goodreads & Letterboxd cards */
+.card-media {
+  flex: 1;
+  padding: 14px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 0;
+}
+
+.media-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  align-items: start;
+}
+
+.media-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+  padding: 4px;
+  margin: -4px;
+  border-radius: var(--radius-sm);
+  transition: background-color 150ms ease;
+}
+
+.media-item:hover {
+  background-color: var(--bg-subtle);
+}
+
+.media-cover {
+  width: 40px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-default);
+  flex-shrink: 0;
+}
+
+.book-cover-fallback {
+  position: relative;
+  width: 40px;
+  height: 60px;
+  border-radius: var(--radius-xs);
+  background-color: var(--book-cover-default);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--book-cover-ink);
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  overflow: hidden;
+  box-shadow: inset 0 0 0 1px var(--book-cover-rim);
+}
+
+.book-cover-spine {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 5px;
+  background-color: var(--book-cover-spine);
+}
+
+.book-cover-abbr {
+  padding-left: 3px;
+}
+
+.film-cover-fallback {
+  width: 40px;
+  height: 60px;
+  border-radius: var(--radius-xs);
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-default);
+  color: var(--ink-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.media-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.media-title {
+  font-size: var(--text-xs);
+  font-weight: 500;
+  color: var(--ink-primary);
+  line-height: 1.28;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Responsive fallback below desktop viewport lock */
+@media (max-width: 1079px), (max-height: 739px) {
+  .bento-shell {
+    padding: 18px 20px 28px;
+  }
+
+  .bento-grid {
+    grid-template-rows: auto;
+  }
+
+  .card-intro {
+    grid-column: span 12;
+  }
+
+  .card-repos {
+    grid-column: span 12;
+  }
+
+  .card-math {
+    grid-column: span 6;
+  }
+
+  .stack-col {
+    grid-column: span 6;
+  }
+}
+
+@media (max-width: 820px) {
+  .card-more,
+  .about-link,
+  .mbti-pill,
+  .meta-link {
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 720px) {
+  .bento-shell {
+    padding: 16px 16px 28px;
+  }
+
+  .card-math,
+  .stack-col {
+    grid-column: span 12;
+  }
+
+  .repos-matrix {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+  }
+
+  .media-row {
+    grid-template-columns: 1fr;
+  }
+}
+</style>

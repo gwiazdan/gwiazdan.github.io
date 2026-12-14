@@ -11,6 +11,8 @@ on:
       - ".github/dependabot.yml"
       - ".github/workflows/ci.yml"
   workflow_dispatch:
+  schedule:
+    - cron: "17 4 * * *"
 
 permissions: {}
 
@@ -53,6 +55,9 @@ jobs:
         run: bun run check
 
       - name: Build Astro site
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GOODREADS_RSS_URL: ${{ secrets.GOODREADS_RSS_URL }}
         run: bun run build
 
       - name: Upload Pages artifact

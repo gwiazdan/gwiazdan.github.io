@@ -1,0 +1,38 @@
+[
+  {
+    "title": "Book of Proof",
+    "author": "Richard Hammack",
+    "rating": 5,
+    "shelf": "read",
+    "url": "https://www.goodreads.com/user/show/204394375-norbert-gwiazda",
+    "coverUrl": null,
+    "accentColor": "#1E3A5F"
+  },
+  {
+    "title": "Designing Data-Intensive Applications",
+    "author": "Martin Kleppmann",
+    "rating": 5,
+    "shelf": "currently-reading",
+    "url": "https://www.goodreads.com/user/show/204394375-norbert-gwiazda",
+    "coverUrl": null,
+    "accentColor": "#8C2D19"
+  },
+  {
+    "title": "Understanding Analysis",
+    "author": "Stephen Abbott",
+    "rating": null,
+    "shelf": "currently-reading",
+    "url": "https://www.goodreads.com/user/show/204394375-norbert-gwiazda",
+    "coverUrl": null,
+    "accentColor": "#2D4A3E"
+  },
+  {
+    "title": "Gödel, Escher, Bach",
+    "author": "Douglas Hofstadter",
+    "rating": 5,
+    "shelf": "read",
+    "url": "https://www.goodreads.com/user/show/204394375-norbert-gwiazda",
+    "coverUrl": null,
+    "accentColor": "#4A3B5C"
+  }
+]

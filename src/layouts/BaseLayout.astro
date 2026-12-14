@@ -1,10 +1,25 @@
 ---
+import '@fontsource-variable/geist';
+import '@fontsource-variable/jetbrains-mono';
+import '@/styles/tokens.css';
+import '@/styles/global.css';
+
+import Colophon from '@/components/Colophon.astro';
+import Masthead from '@/components/Masthead.astro';
+import { SITE } from '@/lib/site';
+
 interface Props {
   title: string;
   description?: string;
+  viewportLock?: boolean;
 }
 
-const { title, description = 'Norbert Gwiazda — personal portfolio.' } = Astro.props;
+const {
+  title,
+  description = `${SITE.name} — ${SITE.role}. Personal portfolio, GitHub projects, Typst math solutions, and reading/film logs.`,
+  viewportLock = false,
+} = Astro.props;
+
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
 ---
 
@@ -15,11 +30,36 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="generator" content={Astro.generator}>
     <meta name="description" content={description}>
+    <meta property="og:type" content="website">
+    <meta property="og:title" content={title}>
+    <meta property="og:description" content={description}>
+    <meta property="og:url" content={canonicalUrl.toString()}>
     <link rel="canonical" href={canonicalUrl}>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <title>{title}</title>
   </head>
-  <body>
-    <slot />
+  <body class:list={[{ 'viewport-lock': viewportLock }]}>
+    <a href="#main-content" class="skip-link">Skip to content</a>
+    <Masthead currentPath={Astro.url.pathname} />
+    <main id="main-content" class:list={[{ 'main-lock': viewportLock }]}>
+      <slot />
+    </main>
+    <Colophon compact={viewportLock} />
   </body>
 </html>
+
+<style>
+@media (min-width: 1080px) and (min-height: 740px) {
+  body.viewport-lock {
+    min-height: 100dvh;
+    overflow-y: auto;
+  }
+
+  main.main-lock {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
+}
+</style>

@@ -1,0 +1,166 @@
+---
+import { getEntry, render } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { SITE } from '@/lib/site';
+
+const nowEntry = await getEntry('now', 'current');
+const rendered = nowEntry ? await render(nowEntry) : undefined;
+const Content = rendered?.Content;
+const updatedLabel = nowEntry ? nowEntry.data.updatedAt.toISOString().slice(0, 10) : '';
+---
+
+<BaseLayout
+  title={`Now — ${SITE.name}`}
+  description={`What ${SITE.name} is currently studying, building, and preparing.`}
+>
+  <div class="subpage-container">
+    <header class="subpage-header">
+      <div>
+        <h1>Now</h1>
+        <p class="subpage-lead">
+          {nowEntry?.data.summary ?? 'What I am currently studying and preparing.'}
+        </p>
+      </div>
+      {updatedLabel && (
+        <span class="updated-pill mono tabular-nums">
+          <span class="live-dot" aria-hidden="true" />
+          <span>Updated {updatedLabel}</span>
+        </span>
+      )}
+    </header>
+
+    {nowEntry && (
+      <div class="now-grid">
+        <section class="bento-card now-card" aria-labelledby="studying-heading">
+          <h2 id="studying-heading">Currently Studying</h2>
+          <ul>
+            {nowEntry.data.studying.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </section>
+
+        <section class="bento-card now-card" aria-labelledby="building-heading">
+          <h2 id="building-heading">Projects in Preparation</h2>
+          <ul>
+            {nowEntry.data.building.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </section>
+      </div>
+    )}
+
+    {nowEntry && nowEntry.data.updates.length > 0 && (
+      <section class="bento-card log-card" aria-labelledby="recent-log-heading">
+        <h2 id="recent-log-heading">Recent Milestones</h2>
+        <ul class="log-list">
+          {nowEntry.data.updates.map((item) => (
+            <li>
+              <span class="mono tabular-nums log-date">{item.date}</span>
+              <span>{item.label}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    {Content && (
+      <section class="prose-wrap prose" aria-label="Extended notes">
+        <Content />
+      </section>
+    )}
+  </div>
+</BaseLayout>
+
+<style>
+.updated-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  font-size: var(--text-xs);
+  color: var(--ink-secondary);
+}
+
+.live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: var(--radius-pill);
+  background-color: var(--status-active);
+}
+
+.now-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-grid);
+}
+
+.now-card {
+  padding: 20px 22px;
+}
+
+.now-card h2 {
+  font-size: var(--text-md);
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.now-card ul {
+  padding-left: 18px;
+  display: grid;
+  gap: 8px;
+  color: var(--ink-secondary);
+  font-size: var(--text-base);
+  line-height: 1.55;
+}
+
+.now-card li::marker {
+  color: var(--accent-primary);
+}
+
+.log-card {
+  margin-top: 16px;
+  padding: 20px 22px;
+}
+
+.log-card h2 {
+  font-size: var(--text-md);
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.log-list {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+  font-size: var(--text-base);
+  color: var(--ink-secondary);
+}
+
+.log-list li {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  gap: 10px;
+  align-items: baseline;
+}
+
+.log-date {
+  font-size: var(--text-xs);
+  color: var(--ink-muted);
+}
+
+.prose-wrap {
+  margin-top: 32px;
+}
+
+@media (max-width: 720px) {
+  .now-grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>

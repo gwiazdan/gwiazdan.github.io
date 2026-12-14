@@ -1,0 +1,106 @@
+---
+import '@fontsource/stix-two-text/latin-400.css';
+import '@fontsource/stix-two-text/latin-400-italic.css';
+import '@fontsource/stix-two-text/latin-700.css';
+
+interface Props {
+  compact?: boolean;
+}
+
+const { compact = false } = Astro.props;
+---
+
+<div class:list={['math-sheet-frame', { 'math-sheet-compact': compact }]} aria-hidden="true">
+  <div class="math-sheet-paper">
+    <div class="math-sheet-running">
+      <span>Book of Proof — Worked Solutions</span>
+      <span>Typst</span>
+    </div>
+    <p class="math-sheet-item">
+      <strong>Proposition 4.1.</strong> If <em>A</em> and <em>B</em> are sets, then{' '}
+      <span class="math-expr">A ∩ B ⊆ A</span>.
+    </p>
+    <div class="math-sheet-theorem">
+      <p>
+        <strong>Proof.</strong> Suppose <span class="math-expr">x ∈ A ∩ B</span>. By definition of
+        set intersection, <span class="math-expr">x ∈ A</span> and{' '}
+        <span class="math-expr">x ∈ B</span>. In particular, <span class="math-expr">x ∈ A</span>,
+        which establishes <span class="math-expr">A ∩ B ⊆ A</span>.
+        <span class="math-qed" />
+      </p>
+    </div>
+    {!compact && (
+      <p class="math-sheet-item">
+        <strong>Corollary.</strong> For any indexed family{' '}
+        <span class="math-expr">{'{Aᵢ}ᵢ∈I'}</span>, <span class="math-expr">⋂ᵢ∈I Aᵢ ⊆ Aₖ</span> for
+        every <span class="math-expr">k ∈ I</span>.
+      </p>
+    )}
+  </div>
+</div>
+
+<style>
+.math-sheet-frame {
+  padding: 12px 14px 0;
+  border-radius: var(--radius-inner);
+  background: linear-gradient(180deg, var(--math-tray-start) 0%, var(--math-tray-end) 100%);
+  border: 1px solid var(--border-subtle);
+  overflow: hidden;
+}
+
+.math-sheet-paper {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-bottom: 0;
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+  padding: 12px 14px 14px;
+  box-shadow: var(--shadow-paper);
+  font-family: var(--font-math);
+  color: var(--math-ink);
+  font-size: var(--text-sm);
+  line-height: 1.48;
+}
+
+.math-sheet-compact .math-sheet-paper {
+  padding: 10px 12px 12px;
+  font-size: var(--text-xs);
+  line-height: 1.42;
+}
+
+.math-sheet-running {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-sans);
+  font-size: var(--text-2xs);
+  color: var(--ink-muted);
+  padding-bottom: 6px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid var(--math-paper-rule);
+}
+
+.math-sheet-theorem {
+  padding: 7px 9px;
+  border-radius: var(--radius-xs);
+  background-color: var(--bg-hover);
+  border: 1px solid var(--border-default);
+}
+
+.math-sheet-item + .math-sheet-theorem,
+.math-sheet-theorem + .math-sheet-item {
+  margin-top: 8px;
+}
+
+.math-expr {
+  font-style: italic;
+  white-space: nowrap;
+}
+
+.math-qed {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-left: 6px;
+  background-color: var(--math-qed);
+  vertical-align: middle;
+}
+</style>

@@ -1,0 +1,235 @@
+---
+import { getEntry, render } from 'astro:content';
+import Icon from '@/components/Icon.astro';
+import MathPreview from '@/components/MathPreview.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getGithubData } from '@/lib/feeds/github';
+import { SITE } from '@/lib/site';
+
+const [githubData, bookEntry] = await Promise.all([
+  getGithubData(),
+  getEntry('math', 'book-of-proof'),
+]);
+
+const rendered = bookEntry ? await render(bookEntry) : undefined;
+const Content = rendered?.Content;
+const releaseDate = githubData.mathRelease.publishedAt.slice(0, 10);
+---
+
+<BaseLayout
+  title={`Math Solutions — ${SITE.name}`}
+  description={`Worked mathematical textbook exercises compiled in Typst to PDF by ${SITE.name}.`}
+>
+  <div class="subpage-container">
+    <header class="subpage-header">
+      <div>
+        <h1>Math Solutions &amp; Proofs</h1>
+        <p class="subpage-lead">
+          Worked exercises from foundational mathematics textbooks, typeset in Typst and distributed
+          as compiled PDF monographs via GitHub Releases.
+        </p>
+      </div>
+      <a href={SITE.links.mathRepo} target="_blank" rel="noopener noreferrer" class="btn-secondary">
+        <Icon name="github" size={16} />
+        <span>gwiazdan/{SITE.mathRepo}</span>
+        <Icon name="arrow-up-right" size={14} />
+      </a>
+    </header>
+
+    <section class="bento-card release-card" aria-labelledby="release-heading">
+      <div class="release-info">
+        <div class="release-meta-row">
+          <span class="release-badge mono">{githubData.mathRelease.tag}</span>
+          <span class="release-date mono tabular-nums">Published {releaseDate}</span>
+        </div>
+
+        <h2 id="release-heading" class="release-title">{githubData.mathRelease.title}</h2>
+
+        {bookEntry && <p class="release-summary">{bookEntry.data.summary}</p>}
+
+        <div class="release-actions">
+          <a
+            href={githubData.mathRelease.pdfUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-primary"
+          >
+            <Icon name="download" size={16} />
+            <span>Download PDF ({githubData.mathRelease.pdfSizeLabel})</span>
+          </a>
+          <a
+            href={githubData.mathRelease.releaseUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-secondary"
+          >
+            <Icon name="file-text" size={15} />
+            <span>GitHub Release</span>
+          </a>
+        </div>
+
+        <p class="release-file mono">Asset: {githubData.mathRelease.pdfName}</p>
+      </div>
+
+      <div class="release-preview">
+        <MathPreview compact={false} />
+      </div>
+    </section>
+
+    {bookEntry && (
+      <section class="section-block" aria-labelledby="chapters-heading">
+        <h2 id="chapters-heading" class="section-heading">
+          Covered Structure
+        </h2>
+        <div class="bento-card table-wrap">
+          <table class="chapters-table">
+            <thead>
+              <tr>
+                <th scope="col">Part</th>
+                <th scope="col">Section</th>
+                <th scope="col">Core Topics</th>
+              </tr>
+            </thead>
+            <tbody>
+              {bookEntry.data.chapters.map((chapter) => (
+                <tr>
+                  <td class="mono col-part">{chapter.number}</td>
+                  <td class="col-title">{chapter.title}</td>
+                  <td class="col-topic">{chapter.topic}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    )}
+
+    {Content && (
+      <section class="section-block prose" aria-label="Notes on Typst workflow">
+        <Content />
+      </section>
+    )}
+  </div>
+</BaseLayout>
+
+<style>
+.release-card {
+  padding: 24px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 24px;
+  align-items: center;
+}
+
+.release-info {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.release-meta-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: var(--text-xs);
+}
+
+.release-badge {
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  background-color: var(--accent-soft);
+  border: 1px solid var(--accent-soft-border);
+  color: var(--accent-primary-hover);
+  font-weight: 500;
+}
+
+.release-date {
+  color: var(--ink-muted);
+}
+
+.release-title {
+  font-size: var(--text-lg);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.release-summary {
+  font-size: var(--text-base);
+  color: var(--ink-secondary);
+  line-height: 1.6;
+}
+
+.release-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.release-file {
+  font-size: var(--text-xs);
+  color: var(--ink-muted);
+}
+
+.section-block {
+  margin-top: 36px;
+}
+
+.section-heading {
+  font-size: var(--text-md);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  margin-bottom: 14px;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+.chapters-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-base);
+}
+
+.chapters-table th {
+  text-align: left;
+  padding: 12px 16px;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--ink-muted);
+  background-color: var(--bg-hover);
+  border-bottom: 1px solid var(--border-default);
+}
+
+.chapters-table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.chapters-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.col-part {
+  white-space: nowrap;
+  color: var(--ink-muted);
+  font-size: var(--text-xs);
+}
+
+.col-title {
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.col-topic {
+  color: var(--ink-secondary);
+}
+
+@media (max-width: 780px) {
+  .release-card {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
