@@ -1,0 +1,35 @@
+{
+  "name": "gwiazdan-portfolio",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "bun@1.4.5",
+  "engines": {
+    "bun": ">=1.4.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "typecheck": "astro check",
+    "lint": "bun run lint:code && bun run lint:md",
+    "lint:code": "biome check .",
+    "lint:md": "rumdl check .",
+    "format": "bun run format:code && bun run format:md",
+    "format:code": "biome check --write .",
+    "format:md": "rumdl fmt .",
+    "check": "bun run lint && bun run typecheck",
+    "verify": "bun run check && bun run build"
+  },
+  "dependencies": {
+    "astro": "^7.5.1"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@biomejs/biome": "2.6.11",
+    "@types/bun": "^1.4.5",
+    "rumdl": "^0.4.1",
+    "typescript": "^6"
+  }
+}

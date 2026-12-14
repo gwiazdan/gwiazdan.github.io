@@ -1,0 +1,52 @@
+default_install_hook_types:
+  - pre-commit
+  - commit-msg
+default_stages:
+  - pre-commit
+
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-yaml
+      - id: check-toml
+      - id: check-json
+      - id: check-added-large-files
+        args: ["--maxkb=512"]
+      - id: check-merge-conflict
+      - id: check-case-conflict
+      - id: detect-private-key
+      - id: mixed-line-ending
+        args: ["--fix=lf"]
+
+  - repo: https://github.com/compilerla/conventional-pre-commit
+    rev: v4.5.0
+    hooks:
+      - id: conventional-pre-commit
+        stages: [commit-msg]
+        args: [--strict]
+
+  - repo: local
+    hooks:
+      - id: biome-check
+        name: biome check
+        entry: bunx biome check --write --no-errors-on-unmatched --files-ignore-unknown=true
+        language: system
+        types: [text]
+        files: '\.(astro|jsx?|tsx?|c(js|ts)|m(js|ts)|jsonc?|css)$'
+        exclude: '^bun\.lock$'
+
+      - id: rumdl-check
+        name: rumdl check
+        entry: bunx rumdl check --fix
+        language: system
+        types: [markdown]
+
+      - id: astro-check
+        name: astro check
+        entry: bun run typecheck
+        language: system
+        pass_filenames: false
+        files: '(\.(astro|ts|tsx|mts|cts|js|mjs|cjs)$|^(astro\.config\.ts|tsconfig\.json)$)'

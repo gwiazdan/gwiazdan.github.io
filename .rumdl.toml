@@ -1,0 +1,16 @@
+[global]
+flavor = "standard"
+line-length = 100
+respect-gitignore = true
+exclude = [
+  "dist",
+  ".astro",
+  "node_modules",
+]
+
+[MD004]
+style = "dash"
+
+[MD013]
+code-blocks = false
+tables = false
